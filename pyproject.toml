@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pafta-araci"
+version = "0.2.0"
+description = "Yapısal CAD (DXF) Kat Planı Kalite Kontrol, Temizleme ve Otomatik Aks Üretim Aracı"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ezdxf>=1.1.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+gui = [
+    "PySide6-Essentials>=6.8,<7",
+]
+
+[project.scripts]
+pafta-temizle = "temizle:main"
+pafta-aks = "aks:main"
+pafta-gui = "gui.app:main"
+
+[tool.setuptools]
+packages = ["pafta", "gui"]
+py-modules = ["aks", "temizle", "ortak"]
+
+[tool.setuptools.package-data]
+pafta = [
+    "dwg_sidecar/*.cs",
+    "dwg_sidecar/*.csproj",
+    "dwg_sidecar/*.md",
+    "dwg_sidecar/vendor/*.props",
+    "dwg_sidecar/vendor/*.snk",
+    "dwg_sidecar/vendor/**/*.cs",
+    "dwg_sidecar/vendor/**/*.csproj",
+    "dwg_sidecar/vendor/**/*.projitems",
+    "dwg_sidecar/vendor/**/*.props",
+    "dwg_sidecar/vendor/**/*.snk",
+    "dwg_sidecar/vendor/**/*.md",
+    "dwg_sidecar/vendor/**/LICENSE",
+    "dwg_sidecar/publish/**/*",
+]
